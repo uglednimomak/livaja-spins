@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020812" />
+  <title>Big Bass HNL 1000 — Standalone Embed</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #020812;
+      overscroll-behavior: none;
+    }
+    #root {
+      width: 100%;
+      height: 100dvh;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="./dist/big-bass-hnl.embed.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const num = (k, fallback) => {
+      const v = params.get(k);
+      if (v === null || v === '') return fallback;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fallback;
+    };
+    window.BigBassHNL.mount('#root', {
+      balance: num('balance', 1000),
+      bet: params.has('bet') ? num('bet', 1) : undefined,
+      currency: params.get('currency') || '€',
+      lang: params.get('lang') === 'hr' ? 'hr' : 'en',
+      muted: params.get('muted') === 'true',
+      fill: true,
+      postMessageBridge: true,
+    });
+  </script>
+</body>
+</html>

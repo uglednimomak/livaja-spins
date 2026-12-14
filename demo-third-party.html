@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HNL Sportski Portal — 3rd-Party Embed Demo</title>
+  <!-- Intentionally opinionated 3rd-party host styles to verify Shadow DOM + Canvas CSS isolation! -->
+  <style>
+    * { box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; }
+    body {
+      margin: 0;
+      background: #f4f1ea;
+      color: #1f2937;
+      line-height: 1.65;
+    }
+    button {
+      background: #dc2626;
+      color: white;
+      border: 3px dotted black;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .topbar {
+      background: #111827;
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid #dc2626;
+    }
+    .topbar strong { font-size: 1.25rem; letter-spacing: 0.04em; }
+    .topbar a { color: #93c5fd; font-family: system-ui, sans-serif; font-size: 0.85rem; }
+    article {
+      max-width: 920px;
+      margin: 28px auto 60px;
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin-top: 0; font-size: 2rem; line-height: 1.2; color: #0f172a; }
+    .meta { font-family: system-ui, sans-serif; font-size: 0.84rem; color: #64748b; margin-bottom: 18px; }
+    .widget-wrap {
+      margin: 24px 0;
+      --bbhnl-radius: 16px;
+    }
+    .event-log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: #0f172a;
+      color: #a7f3d0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .host-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 680px) {
+      .topbar { padding: 12px 14px; gap: 8px; flex-wrap: wrap; }
+      .topbar strong { font-size: 1rem; }
+      article { margin: 0; padding: 16px 12px 32px; border-radius: 0; }
+      h1 { font-size: 1.4rem; }
+      .widget-wrap { margin: 16px -12px; --bbhnl-mobile-radius: 0px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>⚽ HNL DNEVNIK • 3rd-Party Host Site Simulation</strong>
+    <a href="./index.html">← Back to Main Showcase</a>
+  </div>
+
+  <article>
+    <h1>Livaja ponovno junak Poljuda — zaigrajte Big Bass HNL izravno u članku!</h1>
+    <div class="meta">Split, 14. prosinca • SuperSport HNL • Embedded via single-file <code>dist/big-bass-hnl.embed.js</code></div>
+
+    <p>
+      This page simulates a third-party Croatian sports portal with completely different typography (Georgia serif),
+      light theme, and aggressive global <code>button</code> styles. Notice that the embedded
+      <code>&lt;big-bass-hnl&gt;</code> widget below stays 100% visually crisp and isolated inside its Shadow DOM + Canvas!
+    </p>
+
+    <div class="widget-wrap">
+      <!-- Literally one tag drop-in embed! -->
+      <big-bass-hnl id="portal-slot" balance="1000" bet="1" lang="hr" currency="€"></big-bass-hnl>
+    </div>
+
+    <div class="host-bar">
+      <strong>Host Page Live Event Bridge:</strong>
+      <button type="button" id="host-lang">Switch Widget to EN</button>
+      <button type="button" id="host-bonus-bal">Host Grant +€500</button>
+    </div>
+    <div class="event-log" id="event-log">[host] Listening for bbhnl:* custom events...</div>
+  </article>
+
+  <!-- Single self-contained bundle with all artwork inlined! -->
+  <script src="./dist/big-bass-hnl.embed.js"></script>
+  <script>
+    const slotEl = document.getElementById('portal-slot');
+    const logEl = document.getElementById('event-log');
+    const log = (msg) => {
+      const line = document.createElement('div');
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      logEl.prepend(line);
+    };
+
+    for (const evt of ['bbhnl:ready', 'bbhnl:spin-start', 'bbhnl:win', 'bbhnl:bonus-start', 'bbhnl:bonus-end', 'bbhnl:balance']) {
+      slotEl.addEventListener(evt, (e) => {
+        log(`${evt} -> ${JSON.stringify(e.detail)}`);
+      });
+    }
+
+    document.getElementById('host-lang').addEventListener('click', (e) => {
+      const next = slotEl.getAttribute('lang') === 'hr' ? 'en' : 'hr';
+      slotEl.setAttribute('lang', next);
+      e.target.textContent = next === 'hr' ? 'Switch Widget to EN' : 'Switch Widget to HR';
+    });
+
+    document.getElementById('host-bonus-bal').addEventListener('click', () => {
+      const cur = slotEl.game.getPublicState().balance;
+      slotEl.setAttribute('balance', String(cur + 500));
+    });
+  </script>
+</body>
+</html>

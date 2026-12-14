@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020812" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Big Bass HNL 1000 — Marko Livaja Fisherman Canvas Slot</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #020a15;
+      --surface: rgba(7, 23, 44, 0.78);
+      --border: rgba(250, 204, 21, 0.22);
+      --border-soft: rgba(56, 189, 248, 0.22);
+      --gold: #facc15;
+      --gold-light: #fef08a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(14, 116, 144, 0.34), transparent 68%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(234, 88, 12, 0.14), transparent 70%),
+        linear-gradient(180deg, #041326 0%, var(--bg-deep) 100%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 18px 48px;
+    }
+    .shell {
+      width: min(1260px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(2, 8, 20, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .crest {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: repeating-conic-gradient(#dc2626 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.15), 0 6px 18px rgba(220, 38, 38, 0.38);
+      flex-shrink: 0;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #fffbeb 0%, #facc15 65%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pill-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: var(--gold-light);
+    }
+    .sub {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a,
+    .nav-links button {
+      font: 700 0.8rem/1 system-ui, sans-serif;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(10, 32, 58, 0.85);
+      color: #e0f2fe;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-links a:hover,
+    .nav-links button:hover {
+      border-color: var(--gold);
+      background: rgba(15, 48, 86, 0.95);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.18);
+      transform: translateY(-1px);
+    }
+    .nav-links button.primary-pill {
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.22), rgba(217, 119, 6, 0.18));
+      border-color: rgba(250, 204, 21, 0.55);
+      color: var(--gold-light);
+    }
+    .cabinet-frame {
+      padding: 4px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.42), rgba(56, 189, 248, 0.25), rgba(250, 204, 21, 0.35));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 42px rgba(14, 165, 233, 0.14);
+    }
+    .embed-panel {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .embed-panel[hidden] { display: none; }
+    .embed-card {
+      background: rgba(2, 12, 26, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .embed-card h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      letter-spacing: 0.01em;
+    }
+    .embed-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    pre {
+      margin: 0;
+      padding: 11px 12px;
+      background: #020b16;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 9px;
+      overflow-x: auto;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #bae6fd;
+    }
+    .copy-btn {
+      align-self: flex-start;
+      font: 700 0.75rem/1 system-ui, sans-serif;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold-light);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(250, 204, 21, 0.28); }
+
+    /* True Full-Screen Mobile Slot Experience: edge-to-edge 100dvh, zero scroll, zero chrome clutter! */
+    @media (max-width: 767px) {
+      html, body {
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+        padding: 0;
+        background: #020812;
+        overscroll-behavior: none;
+      }
+      .shell {
+        width: 100%;
+        height: 100dvh;
+        gap: 0;
+      }
+      header,
+      .embed-panel {
+        display: none !important;
+      }
+      .cabinet-frame {
+        width: 100%;
+        height: 100dvh;
+        padding: 0;
+        border-radius: 0;
+        background: #020812;
+        box-shadow: none;
+      }
+      #main-slot {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        --bbhnl-radius: 0px;
+        --bbhnl-mobile-radius: 0px;
+        --bbhnl-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="crest" aria-hidden="true"></div>
+        <div>
+          <div class="title-row">
+            <h1>BIG BASS HNL 1000</h1>
+            <span class="pill-tag">HTML5 CANVAS</span>
+          </div>
+          <p class="sub">SuperSport HNL Edition • Marko Livaja #10 Fisherman Scatter • 96.51% RTP • 20,000× Max Win</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Demo Navigation">
+        <a href="./embed.html" target="_blank">Iframe View</a>
+        <a href="./demo-third-party.html">3rd-Party Portal Demo</a>
+        <button type="button" id="toggle-embed-panel" class="primary-pill">Embed Code</button>
+      </nav>
+    </header>
+
+    <div class="cabinet-frame">
+      <big-bass-hnl id="main-slot" balance="1000" bet="1" currency="€" lang="en"></big-bass-hnl>
+    </div>
+
+    <section class="embed-panel" id="embed-panel" hidden>
+      <div class="embed-card">
+        <h2>1. Drop-In Web Component (Single File)</h2>
+        <p>Zero dependencies, CSS-isolated via Shadow DOM, with all artwork and audio bundled inline.</p>
+        <pre><code>&lt;script src="https://YOUR-HOST/dist/big-bass-hnl.embed.js"&gt;&lt;/script&gt;
+&lt;big-bass-hnl balance="1000" bet="1" lang="hr" currency="€"&gt;&lt;/big-bass-hnl&gt;</code></pre>
+        <button type="button" class="copy-btn" data-copy='&lt;script src="https://YOUR-HOST/dist/big-bass-hnl.embed.js"&gt;&lt;/script&gt;&#10;&lt;big-bass-hnl balance="1000" bet="1" lang="hr" currency="€"&gt;&lt;/big-bass-hnl&gt;'>Copy Snippet</button>
+      </div>
+
+      <div class="embed-card">
+        <h2>2. Responsive Iframe Embed</h2>
+        <p>Drop into any CMS or sports portal with full <code>postMessage</code> spin, bonus, and balance events.</p>
+        <pre><code>&lt;iframe
+  src="https://YOUR-HOST/embed.html?balance=1000&amp;lang=en"
+  style="width:100%;aspect-ratio:16/9;border:0;border-radius:16px;"
+  title="Big Bass HNL Slot"
+  allowfullscreen
+&gt;&lt;/iframe&gt;</code></pre>
+        <button type="button" class="copy-btn" data-copy='&lt;iframe src="https://YOUR-HOST/embed.html?balance=1000&amp;lang=en" style="width:100%;aspect-ratio:16/9;border:0;border-radius:16px;" title="Big Bass HNL Slot" allowfullscreen&gt;&lt;/iframe&gt;'>Copy Snippet</button>
+      </div>
+
+      <div class="embed-card">
+        <h2>3. Programmatic JS SDK</h2>
+        <p>Mount into any container and subscribe to live win, bonus, and balance callbacks.</p>
+        <pre><code>&lt;div id="slot"&gt;&lt;/div&gt;
+&lt;script src="https://YOUR-HOST/dist/big-bass-hnl.embed.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  BigBassHNL.mount('#slot', {
+    balance: 1000,
+    lang: 'hr',
+    onWin: (e) =&gt; console.log('Win:', e)
+  });
+&lt;/script&gt;</code></pre>
+        <button type="button" class="copy-btn" data-copy='BigBassHNL.mount("#slot", { balance: 1000, lang: "hr", onWin: console.log });'>Copy Snippet</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/embed.js"></script>
+  <script>
+    const panel = document.getElementById('embed-panel');
+    const btn = document.getElementById('toggle-embed-panel');
+    btn.addEventListener('click', () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.textContent = open ? 'Hide Embed Code' : 'Embed Code';
+    });
+    for (const copyBtn of document.querySelectorAll('.copy-btn')) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.copy);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => (copyBtn.textContent = 'Copy Snippet'), 1500);
+        } catch {
+          copyBtn.textContent = 'Select & Copy Above';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
